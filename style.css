@@ -1,0 +1,459 @@
+/* =========================
+   LOGIN / SIGNUP PAGE
+   ========================= */
+
+.auth-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+    font-family: Arial, sans-serif;
+}
+
+/* Main auth container */
+.auth-box {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 30px rgba(0,0,0,0.2);
+}
+
+/* Headings */
+.auth-box h2 {
+    color: #6366f1;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.auth-box h3 {
+    color: #555;
+    margin: 10px 0 6px 0;
+    font-weight: normal;
+    text-align: center;
+}
+
+/* =========================
+   INPUT FIELDS
+   ========================= */
+
+.auth-box input {
+    width: 100%;
+    height: 44px; /* FIXED HEIGHT FOR PERFECT ALIGNMENT */
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.auth-box input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.3);
+}
+
+/* Space between fields */
+.auth-box input {
+    margin-bottom: 14px;
+}
+
+/* =========================
+   PASSWORD ICON (SVG)
+   ========================= */
+
+.password-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.password-box input {
+    height: 44px;
+    padding: 0 44px 0 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    color: #6366f1;
+}
+
+.toggle-password svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.eye-closed {
+    display: none;
+}
+
+.toggle-password:hover {
+    opacity: 0.7;
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.auth-box button {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+    margin-top: 6px;
+}
+
+.auth-box button:hover {
+    opacity: 0.9;
+}
+
+/* Divider */
+.auth-box hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+/* =========================
+   LOGIN / SIGNUP SWITCH TEXT
+   ========================= */
+
+.switch-text {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #555;
+}
+
+.switch-text span {
+    color: #6366f1;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.switch-text span:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 480px) {
+    .auth-box {
+        width: 90%;
+        padding: 30px;
+    }
+}
+
+
+/* =========================
+   GLOBAL RESET
+   ========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+   background-image: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+.navbar {
+    background-image: linear-gradient(-20deg, #b721ff 0%, #21d4fd 100%);
+    color: rgb(255, 255, 255);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    font-size: 22px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logout-btn {
+    background: white;
+    color: #6366f1;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #eef2ff;
+}
+
+/* =========================
+   STATS CARDS
+   ========================= */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    padding: 20px;
+}
+
+.stats .card {
+    background: rgb(255, 255, 255);
+   background-image: linear-gradient(60deg, #fbfcfd 0%, oklab(72.571% 0.08243 -0.10924) 100%);
+    padding: 18px;
+    border-radius: 16px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.stats .card span {
+    background: #eef2ff;
+    padding: 6px 12px;
+    border-radius: 12px;
+}
+
+/* =========================
+   STATS CARD LEFT BORDERS
+   ========================= */
+
+.card {
+    border-left: 6px solid transparent;
+}
+/* All tasks */
+.card.all {
+    border-left-color: #ff0303;
+}
+
+/* Pending */
+.card.pending {
+    border-left-color: #f59e0b;
+}
+
+/* In progress */
+.card.progress {
+    border-left-color: #3b82f6;
+}
+
+/* Completed */
+.card.completed {
+    border-left-color: #10b981;
+}
+
+/* =========================
+   PIE CHART – FIXED & CLEAN
+   ========================= */
+
+.chart-container {
+    background: white;
+    margin: 30px auto;
+    padding: 20px;
+    width: 360px;          /* control width */
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+/* Force canvas size */
+.chart-container canvas {
+    width: 260px !important;
+    height: 260px !important;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   ADD TASK SECTION
+   ========================= */
+.add-task {
+    background-image: linear-gradient(to top, #accbee 0%, #e7f0fd 100%);
+    margin: 20px;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.add-task h3 {
+    margin-bottom: 14px;
+}
+
+.add-task input,
+.add-task textarea,
+.add-task select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.add-task button {
+    width: 100%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-task button:hover {
+    opacity: 0.9;
+}
+
+/* =========================
+   TASK CARD – SAFE VERSION
+   ========================= */
+.task-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.task {
+    background: rgb(249, 247, 247);
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border-left: 6px solid #6366f1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.task {
+    height: 100%;
+}
+
+
+.task:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(0,0,0,0.12);
+}
+
+.task h4 {
+    margin-bottom: 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.task p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.task small {
+    font-size: 12px;
+    color: gray;
+}
+
+/* =========================
+   TASK ACTION BUTTONS
+   ========================= */
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.task-actions button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-actions button:hover {
+    transform: scale(1.12);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.complete-btn { background: #10b981; }
+.edit-btn { background: #3b82f6; }
+.delete-btn { background: #ef4444; }
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+    .task {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .task-actions {
+        align-self: flex-end;
+    }
+}
+/* ================= COMPLETED BADGE ================= */
+.completed-badge {
+    display: inline-block;
+    background-color: #10b981;
+    color: rgb(251, 251, 251);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-left: 8px;
+    font-weight: bold;
+}
+
+/* ================= DIM COMPLETED TASK ================= */
+.task-dimmed {
+    background-color: #f0f0f0;
+    color: #888;
+    opacity: 0.85;
+}
+
